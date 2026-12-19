@@ -14,7 +14,7 @@ class SmaEnergy extends utils.Adapter {
     constructor(options) {
         super({
             ...options,
-            name: 'sma-energy',
+            name: 'sma-tripower',
         });
 
         this.modbusClient = null;

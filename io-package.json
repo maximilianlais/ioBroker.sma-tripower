@@ -1,6 +1,6 @@
 {
   "common": {
-    "name": "sma-energy",
+    "name": "sma-tripower",
     "version": "0.1.0",
     "news": {
       "0.1.0": {
@@ -9,8 +9,8 @@
       }
     },
     "titleLang": {
-      "en": "SMA Energy",
-      "de": "SMA-Energiewerte"
+      "en": "SMA Tripower",
+      "de": "SMA Tripower"
     },
     "desc": {
       "en": "Reads SMA inverter values via Modbus TCP and SMA meter values via Speedwire UDP.",

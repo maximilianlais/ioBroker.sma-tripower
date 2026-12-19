@@ -1,16 +1,16 @@
 {
-  "name": "iobroker.sma-energy",
+  "name": "iobroker.sma-tripower",
   "version": "0.1.0",
   "description": "ioBroker adapter for SMA inverter and energy meter readings",
   "author": "maximilianlais",
   "license": "MIT",
-  "homepage": "https://github.com/maximilianlais/ioBroker.sma-energy",
+  "homepage": "https://github.com/maximilianlais/ioBroker.sma-tripower",
   "repository": {
     "type": "git",
-    "url": "https://github.com/maximilianlais/ioBroker.sma-energy.git"
+    "url": "https://github.com/maximilianlais/ioBroker.sma-tripower.git"
   },
   "bugs": {
-    "url": "https://github.com/maximilianlais/ioBroker.sma-energy/issues"
+    "url": "https://github.com/maximilianlais/ioBroker.sma-tripower/issues"
   },
   "main": "main.js",
   "engines": {

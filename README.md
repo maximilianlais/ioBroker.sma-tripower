@@ -1,4 +1,4 @@
-# ioBroker.sma-energy
+# ioBroker.sma-tripower
 
 ioBroker adapter for reading energy and power values from SMA inverters and SMA
 energy meters.
@@ -71,14 +71,20 @@ Unavailable or unsupported Modbus registers are not published as zero.
 In ioBroker Admin, use **Adapters → Custom Install** and enter:
 
 ```text
-https://github.com/maximilianlais/ioBroker.sma-energy
+https://github.com/maximilianlais/ioBroker.sma-tripower
 ```
 
 Or install with the ioBroker command line:
 
 ```sh
-iob url https://github.com/maximilianlais/ioBroker.sma-energy
+iob url https://github.com/maximilianlais/ioBroker.sma-tripower
 ```
+
+The repository is private; the ioBroker host needs access to it.
+
+The adapter identifier has changed from `sma-energy` to `sma-tripower`.
+Existing instances and states are not migrated automatically: create and
+configure a new instance and update any references to the old state IDs.
 
 ## Development
 
