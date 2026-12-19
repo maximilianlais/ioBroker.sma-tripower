@@ -38,6 +38,20 @@
       "min": 1,
       "max": 247
     },
+    "modbusProfile": {
+      "type": "select",
+      "label": "Modbus-Geräteprofil",
+      "options": [
+        {
+          "label": "Sunny Tripower (gemeinsame Messwerte)",
+          "value": "common"
+        },
+        {
+          "label": "Sunny Tripower Smart Energy (STP 5.0–10.0-3SE-40)",
+          "value": "smartEnergy"
+        }
+      ]
+    },
     "pollInterval": {
       "type": "number",
       "label": "Abfrageintervall (ms)",

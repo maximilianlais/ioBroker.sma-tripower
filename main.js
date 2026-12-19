@@ -3,7 +3,7 @@
 const dgram = require('node:dgram');
 const utils = require('@iobroker/adapter-core');
 const ModbusRTU = require('modbus-serial');
-const { registers, decodeRegister } = require('./lib/sma-registers');
+const { getRegisters, decodeRegister } = require('./lib/sma-registers');
 const {
     DEFAULT_PORT,
     MULTICAST_ADDRESS,
@@ -22,6 +22,8 @@ class SmaEnergy extends utils.Adapter {
         this.speedwireTimer = null;
         this.speedwireSocket = null;
         this.modbusBusy = false;
+        this.registers = getRegisters();
+        this.lastModbusFailures = '';
         this.modbusConnected = false;
         this.speedwireConnected = false;
         this.speedwireLastSeen = 0;
@@ -31,6 +33,7 @@ class SmaEnergy extends utils.Adapter {
     }
 
     async onReady() {
+        this.registers = getRegisters(this.config.modbusProfile || 'common');
         this.communication = ['modbus', 'speedwire', 'both'].includes(this.config.communication)
             ? this.config.communication
             : 'modbus';
@@ -47,7 +50,7 @@ class SmaEnergy extends utils.Adapter {
             unit: 'ms',
         });
 
-        for (const register of registers) {
+        for (const register of this.registers) {
             await this.ensureState(`modbus.${register.id}`, {
                 name: register.name,
                 type: 'number',
@@ -120,20 +123,23 @@ class SmaEnergy extends utils.Adapter {
                 }
                 const port = Number(this.config.port) || 502;
                 await this.modbusClient.connectTCP(host, { port });
+                this.lastModbusFailures = '';
                 this.modbusClient.setID(Number(this.config.unitId) || 3);
                 this.modbusClient.setTimeout(3000);
                 this.log.info(`Connected to SMA Modbus at ${host}:${port}`);
             }
 
             let successfulReads = 0;
+            let successfulResponses = 0;
             const failedReads = [];
-            for (const register of registers) {
+            for (const register of this.registers) {
                 try {
                     const response = await this.modbusClient.readHoldingRegisters(
                         register.address,
                         2,
                     );
                     const value = decodeRegister(response.data, register.type, register.factor);
+                    successfulResponses++;
                     if (value !== null && Number.isFinite(value)) {
                         await this.setStateAsync(`modbus.${register.id}`, { val: value, ack: true });
                         successfulReads++;
@@ -146,13 +152,15 @@ class SmaEnergy extends utils.Adapter {
                 }
             }
 
-            this.modbusConnected = true;
+            this.modbusConnected = successfulResponses > 0;
             if (successfulReads > 0) {
                 await this.setStateAsync('info.lastUpdate', { val: Date.now(), ack: true });
             }
-            if (failedReads.length) {
-                this.log.warn(`Some SMA Modbus registers could not be read: ${failedReads.join('; ')}`);
+            const failureSummary = failedReads.join('; ');
+            if (failureSummary && failureSummary !== this.lastModbusFailures) {
+                this.log.warn(`Some SMA Modbus registers could not be read: ${failureSummary}`);
             }
+            this.lastModbusFailures = failureSummary;
             await this.updateConnectionState();
         } catch (error) {
             this.modbusConnected = false;

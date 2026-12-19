@@ -1,6 +1,6 @@
 {
   "name": "iobroker.sma-tripower",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "ioBroker adapter for SMA inverter and energy meter readings",
   "author": "maximilianlais",
   "license": "MIT",

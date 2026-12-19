@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "sma-tripower",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "news": {
+      "0.2.0": {
+        "en": "Expand common inverter measurements and add a Smart Energy battery profile.",
+        "de": "Allgemeine Wechselrichter-Messwerte erweitert und Smart-Energy-Batterieprofil ergänzt."
+      },
       "0.1.2": {
         "en": "Add the SMA adapter icon.",
         "de": "SMA-Adapter-Icon hinzugefügt."
@@ -61,6 +65,7 @@
     "host": "",
     "port": 502,
     "unitId": 3,
+    "modbusProfile": "common",
     "pollInterval": 10000,
     "multicastAddress": "239.12.255.254",
     "multicastPort": 9522,

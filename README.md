@@ -22,6 +22,14 @@ Das Kommunikationsverfahren wird in den Einstellungen der Adapterinstanz gewähl
 
 Die verfügbaren Werte hängen vom Wechselrichtermodell und den aktivierten
 Funktionen ab. Die unterstützten SMA-Modbusregister können je nach Gerät variieren.
+Das Standardprofil fragt gemeinsame Messwerte vieler Sunny-Tripower-Modelle ab.
+Für STP 5.0/6.0/8.0/10.0-3SE-40 mit Firmware ab 3.01.09.R kann zusätzlich
+das Profil **Sunny Tripower Smart Energy** gewählt werden; es ergänzt Batterie-
+Messwerte. Das Profil garantiert nicht, dass jeder Wert auf jedem Gerät verfügbar
+ist. Weitere Modelle können durch zusätzliche Registerprofile ergänzt werden.
+Die Registerdefinitionen orientieren sich an der
+[SMA-Parameterliste für STPxx-3SE-40](https://files.sma.de/downloads/PARAMETER-HTML_STPxx-3SE-40_30109R_V11.zip)
+und dem [Modbus-Profil der STP-TL-20-Baureihe](https://manuals.plus/m/9b229276195e511c787a62d2aa320b7212ecf63b8d0d149519f69631bb19c587).
 
 ### Modbus TCP am Wechselrichter aktivieren
 
@@ -63,15 +71,27 @@ mit dem SMA-Gerät verbunden ist. Das Netzwerk muss Multicast-Verkehr zulassen.
 | `modbus.acPower` | W | Gesamte AC-Ausgangsleistung |
 | `modbus.dcPowerA` | W | DC-Eingangsleistung, MPPT 1 |
 | `modbus.dcPowerB` | W | DC-Eingangsleistung, MPPT 2 |
+| `modbus.dcCurrentA/B`, `modbus.dcVoltageA/B` | A, V | DC-Strom und -Spannung je MPPT |
+| `modbus.acPowerL1/L2/L3` | W | AC-Wirkleistung je Phase |
 | `modbus.dailyYield` | Wh | Tagesertrag |
 | `modbus.totalYield` | Wh | Gesamtertrag |
-| `modbus.voltageL1` | V | Netzspannung, Phase L1 |
+| `modbus.voltageL1/L2/L3` | V | Netzspannung je Phase |
+| `modbus.voltageL1L2/L2L3/L3L1` | V | Spannung zwischen den Phasen |
+| `modbus.gridCurrent`, `modbus.currentL1/L2/L3` | A | Gesamter Netzstrom und Netzstrom je Phase |
 | `modbus.gridFrequency` | Hz | Netzfrequenz |
+| `modbus.reactivePowerL1/L2/L3` | var | Blindleistung je Phase |
+| `modbus.deviceStatus` |  | Gerätezustand als SMA-Statuscode |
+| `modbus.batterySoc`, `modbus.batteryVoltage`, `modbus.batteryCurrent`, `modbus.batteryTemperature` | %, V, A, °C | Batteriewerte (Smart-Energy-Profil) |
+| `modbus.batteryStatus`, `modbus.batteryOperatingStatus` |  | Batteriezustände als SMA-Statuscodes (Smart-Energy-Profil) |
 | `speedwire.importPower` | W | Netzbezug |
 | `speedwire.exportPower` | W | Netzeinspeisung |
 | `speedwire.gridPower` | W | Resultierende Netzleistung; positiv bedeutet Einspeisung |
 
 Nicht verfügbare oder nicht unterstützte Modbusregister werden nicht als null veröffentlicht.
+Zuvor empfangene Werte bleiben dabei bestehen; `info.lastUpdate` bezeichnet den
+letzten empfangenen Wert, nicht die Aktualität jedes einzelnen Datenpunkts.
+Unveränderte Registerfehler werden nicht bei jedem Abfrageintervall erneut
+protokolliert; nach einer erneuten Verbindung oder Änderung werden sie gemeldet.
 Meldet das Gerät weiterhin `Illegal data address`, IP-Adresse und Unit-ID prüfen
 und die Registerunterstützung für das konkrete Modell und dessen Firmware im
 SMA-Modbusprofil nachsehen.
@@ -122,6 +142,12 @@ Choose the communication method in the adapter instance settings:
 
 The available values depend on the inverter model and enabled features. SMA
 Modbus register support can vary between devices.
+The default profile polls measurements common to many Sunny Tripower models.
+For STP 5.0/6.0/8.0/10.0-3SE-40 with firmware 3.01.09.R or later, select the
+**Sunny Tripower Smart Energy** profile to add battery readings. Not every value
+is available on every device. Further models can be added as register profiles.
+Definitions follow the [SMA STPxx-3SE-40 parameter list](https://files.sma.de/downloads/PARAMETER-HTML_STPxx-3SE-40_30109R_V11.zip)
+and the [STP-TL-20 Modbus profile](https://manuals.plus/m/9b229276195e511c787a62d2aa320b7212ecf63b8d0d149519f69631bb19c587).
 
 ### Enable Modbus TCP on the inverter
 
@@ -161,15 +187,27 @@ device. Multicast traffic must be allowed on that network.
 | `modbus.acPower` | W | Total AC output power |
 | `modbus.dcPowerA` | W | DC input power, MPPT 1 |
 | `modbus.dcPowerB` | W | DC input power, MPPT 2 |
+| `modbus.dcCurrentA/B`, `modbus.dcVoltageA/B` | A, V | DC current and voltage per MPPT |
+| `modbus.acPowerL1/L2/L3` | W | AC active power per phase |
 | `modbus.dailyYield` | Wh | Yield today |
 | `modbus.totalYield` | Wh | Total yield |
-| `modbus.voltageL1` | V | Grid voltage, phase L1 |
+| `modbus.voltageL1/L2/L3` | V | Grid voltage per phase |
+| `modbus.voltageL1L2/L2L3/L3L1` | V | Voltage between phases |
+| `modbus.gridCurrent`, `modbus.currentL1/L2/L3` | A | Total grid current and current per phase |
 | `modbus.gridFrequency` | Hz | Grid frequency |
+| `modbus.reactivePowerL1/L2/L3` | var | Reactive power per phase |
+| `modbus.deviceStatus` |  | Device condition as an SMA status code |
+| `modbus.batterySoc`, `modbus.batteryVoltage`, `modbus.batteryCurrent`, `modbus.batteryTemperature` | %, V, A, °C | Battery readings (Smart Energy profile) |
+| `modbus.batteryStatus`, `modbus.batteryOperatingStatus` |  | Battery conditions as SMA status codes (Smart Energy profile) |
 | `speedwire.importPower` | W | Power drawn from the grid |
 | `speedwire.exportPower` | W | Power fed into the grid |
 | `speedwire.gridPower` | W | Net grid power; positive is feed-in |
 
 Unavailable or unsupported Modbus registers are not published as zero.
+Previously received values remain in place; `info.lastUpdate` is the time of
+the latest received value, not the freshness of every individual state.
+Unchanged register errors are not logged on every poll; they are reported again
+after a reconnect or when the failures change.
 If the device still reports `Illegal data address`, check the IP address and
 unit ID, and consult the SMA Modbus profile for register support for the specific
 model and firmware.
