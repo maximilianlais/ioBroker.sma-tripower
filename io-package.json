@@ -1,0 +1,61 @@
+{
+  "common": {
+    "name": "sma-energy",
+    "version": "0.1.0",
+    "news": {
+      "0.1.0": {
+        "en": "Initial adapter with selectable Modbus TCP and Speedwire UDP communication.",
+        "de": "Erste Adapterversion mit Modbus TCP und Speedwire UDP als auswählbare Kommunikationsverfahren."
+      }
+    },
+    "titleLang": {
+      "en": "SMA Energy",
+      "de": "SMA-Energiewerte"
+    },
+    "desc": {
+      "en": "Reads SMA inverter values via Modbus TCP and SMA meter values via Speedwire UDP.",
+      "de": "Liest SMA-Wechselrichterwerte per Modbus TCP und SMA-Zählerwerte per Speedwire UDP."
+    },
+    "authors": [
+      "maximilianlais"
+    ],
+    "keywords": [
+      "SMA",
+      "inverter",
+      "energy",
+      "Modbus",
+      "Speedwire"
+    ],
+    "licenseInformation": {
+      "type": "free",
+      "license": "MIT"
+    },
+    "platform": "Javascript/Node.js",
+    "enabled": true,
+    "mode": "daemon",
+    "type": "energy",
+    "compact": true,
+    "connectionType": "lan",
+    "dataSource": "poll",
+    "adminUI": {
+      "config": "json"
+    },
+    "dependencies": [
+      {
+        "js-controller": ">=5.0.0"
+      }
+    ]
+  },
+  "native": {
+    "communication": "modbus",
+    "host": "",
+    "port": 502,
+    "unitId": 3,
+    "pollInterval": 10000,
+    "multicastAddress": "239.12.255.254",
+    "multicastPort": 9522,
+    "networkInterface": ""
+  },
+  "objects": [],
+  "instanceObjects": []
+}

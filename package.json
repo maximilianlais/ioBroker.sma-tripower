@@ -1,0 +1,33 @@
+{
+  "name": "iobroker.sma-energy",
+  "version": "0.1.0",
+  "description": "ioBroker adapter for SMA inverter and energy meter readings",
+  "author": "maximilianlais",
+  "license": "MIT",
+  "homepage": "https://github.com/maximilianlais/ioBroker.sma-energy",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maximilianlais/ioBroker.sma-energy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/maximilianlais/ioBroker.sma-energy/issues"
+  },
+  "main": "main.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "admin/",
+    "lib/",
+    "io-package.json",
+    "main.js",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@iobroker/adapter-core": "^3.5.0",
+    "modbus-serial": "^8.0.25"
+  }
+}

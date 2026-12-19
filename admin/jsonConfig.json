@@ -1,0 +1,62 @@
+{
+  "type": "panel",
+  "items": {
+    "communication": {
+      "type": "select",
+      "label": "Kommunikationsverfahren",
+      "options": [
+        {
+          "label": "Modbus TCP (Wechselrichter)",
+          "value": "modbus"
+        },
+        {
+          "label": "Speedwire UDP (Energy Meter / Sunny Home Manager)",
+          "value": "speedwire"
+        },
+        {
+          "label": "Beides",
+          "value": "both"
+        }
+      ],
+      "newLine": true
+    },
+    "host": {
+      "type": "text",
+      "label": "IP-Adresse des Wechselrichters",
+      "newLine": true
+    },
+    "port": {
+      "type": "number",
+      "label": "Modbus-TCP-Port",
+      "min": 1,
+      "max": 65535
+    },
+    "unitId": {
+      "type": "number",
+      "label": "Modbus Unit-ID",
+      "min": 1,
+      "max": 247
+    },
+    "pollInterval": {
+      "type": "number",
+      "label": "Abfrageintervall (ms)",
+      "min": 1000,
+      "max": 3600000
+    },
+    "multicastAddress": {
+      "type": "text",
+      "label": "Speedwire-Multicast-Adresse"
+    },
+    "multicastPort": {
+      "type": "number",
+      "label": "Speedwire-UDP-Port",
+      "min": 1,
+      "max": 65535
+    },
+    "networkInterface": {
+      "type": "text",
+      "label": "Lokale IPv4-Adresse der Netzwerkschnittstelle (optional)",
+      "newLine": true
+    }
+  }
+}
