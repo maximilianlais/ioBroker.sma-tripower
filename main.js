@@ -130,7 +130,7 @@ class SmaEnergy extends utils.Adapter {
             for (const register of registers) {
                 try {
                     const response = await this.modbusClient.readHoldingRegisters(
-                        register.address - 1,
+                        register.address,
                         2,
                     );
                     const value = decodeRegister(response.data, register.type, register.factor);

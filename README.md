@@ -72,6 +72,9 @@ mit dem SMA-Gerät verbunden ist. Das Netzwerk muss Multicast-Verkehr zulassen.
 | `speedwire.gridPower` | W | Resultierende Netzleistung; positiv bedeutet Einspeisung |
 
 Nicht verfügbare oder nicht unterstützte Modbusregister werden nicht als null veröffentlicht.
+Meldet das Gerät weiterhin `Illegal data address`, IP-Adresse und Unit-ID prüfen
+und die Registerunterstützung für das konkrete Modell und dessen Firmware im
+SMA-Modbusprofil nachsehen.
 
 ### Installation von GitHub
 
@@ -167,6 +170,9 @@ device. Multicast traffic must be allowed on that network.
 | `speedwire.gridPower` | W | Net grid power; positive is feed-in |
 
 Unavailable or unsupported Modbus registers are not published as zero.
+If the device still reports `Illegal data address`, check the IP address and
+unit ID, and consult the SMA Modbus profile for register support for the specific
+model and firmware.
 
 ### Install from GitHub
 
