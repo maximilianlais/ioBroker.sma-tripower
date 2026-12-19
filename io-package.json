@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "sma-tripower",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "news": {
+      "0.1.1": {
+        "en": "Fix SMA Modbus register addressing and the Admin configuration schema.",
+        "de": "SMA-Modbusregister-Adressierung und Admin-Konfigurationsschema korrigiert."
+      },
       "0.1.0": {
         "en": "Initial adapter with selectable Modbus TCP and Speedwire UDP communication.",
         "de": "Erste Adapterversion mit Modbus TCP und Speedwire UDP als auswählbare Kommunikationsverfahren."
