@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "sma-tripower",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "news": {
+      "0.1.2": {
+        "en": "Add the SMA adapter icon.",
+        "de": "SMA-Adapter-Icon hinzugefügt."
+      },
       "0.1.1": {
         "en": "Fix SMA Modbus register addressing and the Admin configuration schema.",
         "de": "SMA-Modbusregister-Adressierung und Admin-Konfigurationsschema korrigiert."
@@ -30,6 +34,8 @@
       "Modbus",
       "Speedwire"
     ],
+    "icon": "sma-tripower.png",
+    "extIcon": "https://raw.githubusercontent.com/maximilianlais/ioBroker.sma-tripower/main/admin/sma-tripower.png",
     "licenseInformation": {
       "type": "free",
       "license": "MIT"
